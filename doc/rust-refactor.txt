@@ -1,0 +1,39 @@
+*rust-refactor.txt*   Review local Rust rewrites in Neovim
+
+RUST REFACTOR                                                *rust-refactor*
+
+Install a Rust Tree-sitter parser, curl and local Ollama with a coding model.
+Run :checkhealth rust_refactor to diagnose the installation.
+
+COMMANDS                                                      *:RustRefactor*
+:[range]RustRefactor     Preview changes to the function under the cursor.
+                         An optional line range focuses the rewrite.
+                                                         *:RustRefactorModel*
+:RustRefactorModel       Choose a local model for this session.
+                                                        *:RustRefactorCancel*
+:RustRefactorCancel      Cancel the active request and close its preview.
+
+MAPPINGS                                             *rust-refactor-mappings*
+Visual <Leader>ri        Focus on selection, allow function-body edits.
+Visual <Leader>rs        Edit only selected text. Use v or V.
+Normal <Leader>rf        Refactor the current function.
+Normal <Leader>rm        Choose a model.
+
+The left pane contains the original function. On the right is a suggestion.
+Use <Tab> to switch, ]c and [c to jump, f to give feedback, r to regenerate,
+y to accept, or n, q or <Esc> to dismiss. Use u after accepting to undo.
+
+CONFIGURATION                                          *rust-refactor-setup*
+Defaults in init.lua: >lua
+  require('rust_refactor').setup({
+    model = 'qwen2.5-coder:7b',
+    port = 11434,
+    timeout = 90000,
+    keymaps = true,
+    scope = 'function',
+  })
+<
+Use scope = 'selection' for strict visual edits. Timeout is in milliseconds.
+Only loopback requests are supported. Review the diff and test the result.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

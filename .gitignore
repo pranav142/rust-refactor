@@ -1,0 +1,6 @@
+/doc/tags
+/.nvimlog
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
