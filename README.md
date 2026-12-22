@@ -1,19 +1,10 @@
 # Rust Refactor
 
-**Local, reviewable Rust refactoring for Neovim.** Select code, inspect a side-by-side diff, and ask for revisions before changing your buffer. Rust Refactor uses Tree-sitter to find the function and Ollama to generate a suggestion.
+[![Neovim demo showing a Result match rewritten with map, nested conditionals replaced by filter_map, and a feedback request to use fold](media/demo.gif)](media/demo.mp4)
 
-```diff
- fn prefix_sum(values: &[i32], n: usize) -> i32 {
--    let mut sum = 0;
--    for i in 0..n {
--        sum += values[i];
--    }
--    sum
-+    values[..n].iter().sum()
- }
-```
+[Watch the 24-second demo in full resolution](media/demo.mp4) · Recorded in Neovim with local Qwen2.5-Coder 7B. Inference waits are shortened.
 
-The slice keeps the original upper bound. If you prefer a different approach, press **`f`** in the preview and try *Use fold and keep the bounds check.*
+**Refactor Rust locally in Neovim.** Select code, compare the proposed change side by side, and press **`f`** to ask for a revision before accepting. Tree-sitter limits edits to the enclosing function or your exact selection.
 
 [Install](#install) · [First rewrite](#first-rewrite) · [Keybindings](#keybindings) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
