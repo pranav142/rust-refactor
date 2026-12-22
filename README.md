@@ -1,12 +1,12 @@
 # Rust Refactor
 
-[![Neovim demo showing a Result match rewritten with map, nested conditionals replaced by filter_map, and a feedback request to use fold](media/demo.gif)](media/demo.mp4)
+Local Rust refactoring in Neovim with Ollama. Select code, review the diff, and accept or revise the suggestion.
 
-[Watch the 24-second demo in full resolution](media/demo.mp4) · Recorded in Neovim with local Qwen2.5-Coder 7B. Inference waits are shortened.
+![Refactoring a batch parser with filter_map beside its Rust tests](media/ingest.gif)
 
-**Refactor Rust locally in Neovim.** Select code, compare the proposed change side by side, and press **`f`** to ask for a revision before accepting. Tree-sitter limits edits to the enclosing function or your exact selection.
+![Replacing a match with the question mark operator in an authorization header builder](media/config.gif)
 
-[Install](#install) · [First rewrite](#first-rewrite) · [Keybindings](#keybindings) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
+![Counting slow requests with filter and count beside the latency tests](media/metrics.gif)
 
 ## Install
 
